@@ -390,7 +390,7 @@ async function trocaSenha(){if($('s-nova').value!=$('s-nova2').value){dlg('Senha
  await api('/api/senha',{atual:$('s-atual').value,nova:$('s-nova').value});
  await dlg('Senha','Senha trocada! Entre de novo com a senha nova.','🔑');location.href='/'}
 async function reinicia(){if(await dlg('Reiniciar','Reiniciar o Gvoxx Hub agora?','🔄',true)){await api('/api/reiniciar',{}).catch(()=>{});dlg('Reiniciando','Aguarde uns 15 segundos...','⏳')}}
-async function trocaWifi(){if(!(await dlg('Trocar Wi-Fi','O Hub vai reiniciar no modo instalação (rede <b>GvoxxHub-Setup</b>, senha <b>gvoxx1990</b>). Você perde o acesso remoto até configurar de novo. Continuar?','📶',true)))return;
+async function trocaWifi(){if(!(await dlg('Trocar Wi-Fi','O Hub vai reiniciar no modo instalação (rede <b>GvoxxHub-Setup</b>; a senha aparece na tela do aparelho). Você perde o acesso remoto até configurar de novo. Continuar?','📶',true)))return;
  await api('/api/wifi',{}).catch(()=>{})}
 function enviaFw(){const f=$('fw').files[0];if(!f){dlg('Firmware','Escolha o arquivo .bin primeiro.','💿');return}
  const fd=new FormData();fd.append('fw',f,f.name);const x=new XMLHttpRequest();x.open('POST','/update');

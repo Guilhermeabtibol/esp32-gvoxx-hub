@@ -143,7 +143,7 @@ arduino-cli upload  --fqbn esp32:esp32:esp32:PartitionScheme=min_spiffs -p /dev/
 
 Na primeira vez que liga, o Hub não conhece sua rede. Ele cria uma rede Wi-Fi própria para a configuração, e a tela mostra os dados dela.
 
-1. No celular, conecte no Wi-Fi **`GvoxxHub-Setup`**, senha **`gvoxx1990`**.
+1. No celular, conecte no Wi-Fi **`GvoxxHub-Setup`** usando a **senha que aparece na tela** do Hub.
 2. A página do **Assistente de Instalação** abre sozinha. Se não abrir, acesse `http://192.168.4.1`.
 3. Escolha a sua rede de casa na lista (ou digite o nome) e a senha dela.
 4. Crie o **usuário e a senha do Hub**. A senha precisa ter 6 ou mais caracteres e é ela que protege a página.
@@ -153,7 +153,7 @@ Na primeira vez que liga, o Hub não conhece sua rede. Ele cria uma rede Wi-Fi p
 
 > **Dica:** reserve um IP fixo para o Hub nas configurações do seu roteador (DHCP estático / reserva de endereço). Assim o endereço nunca muda.
 
-A senha `gvoxx1990` serve só para a rede temporária de instalação, que existe apenas enquanto o Hub não está configurado. Seu login de verdade é criado por você no passo 4.
+A senha da rede de instalação é **sorteada pelo próprio Hub** (10 caracteres aleatórios) toda vez que ele entra nesse modo, e só aparece na tela dele. Não existe senha fixa no código. Essa rede só existe enquanto o Hub não está configurado. Seu login de verdade é o que você cria no passo 4.
 
 ---
 
@@ -211,6 +211,7 @@ O Hub manda o "pacote mágico" na rede local, e o PC liga. Para isso funcionar:
 - **Sessão:** depois do login, o navegador recebe um *token* aleatório num cookie `HttpOnly` e `SameSite=Strict`, válido por 7 dias. Reiniciar o Hub derruba todas as sessões, e trocar a senha também.
 - **Força bruta:** depois de 5 senhas erradas seguidas, o login fica bloqueado por 5 minutos.
 - **Atualização de firmware:** só é aceita de quem está logado.
+- **Sem senha fixa:** a rede de instalação usa uma senha aleatória, gerada pela placa e mostrada só na tela.
 - **Sem dados no código:** nome da rede, senha do Wi-Fi, usuário e senha do Hub são digitados na instalação e ficam só na memória da placa.
 - **HTTPS:** o Hub fala HTTP dentro da rede de casa. Para acesso externo, use o Tailscale, que criptografa todo o caminho.
 

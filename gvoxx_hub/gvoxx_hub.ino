@@ -58,7 +58,6 @@ struct Sessao {
 #define BT_OK    14
 
 #define AP_NOME  "GvoxxHub-Setup"
-#define AP_SENHA "gvoxx1990"
 #define HOSTNAME "gvoxxhub"
 
 const long FUSO = -3 * 3600;                 // Brasilia, sem horario de verao
@@ -88,6 +87,7 @@ DNSServer dns;
 Botao botoes[3] = { { BT_SOBE, false, false, 0 }, { BT_DESCE, false, false, 0 }, { BT_OK, false, false, 0 } };
 
 bool modoSetup = false;
+String apSenha;  // senha da rede de instalacao, sorteada a cada vez
 String cfgSsid, cfgWpass, cfgUser, cfgSalt, cfgHash;
 String pcNome, pcMacTxt;
 IPAddress pcIp;
@@ -1217,10 +1217,20 @@ void trataBotoes() {
 }
 
 // ==================== Inicializacao ====================
+// Senha aleatoria de 10 caracteres, sem letras/numeros que se confundem (0/O, 1/l/I)
+String senhaAleatoria() {
+  const char *abc = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  int n = strlen(abc);
+  String s;
+  for (int i = 0; i < 10; i++) s += abc[esp_random() % n];
+  return s;
+}
+
 void iniciaSetup() {
   modoSetup = true;
   WiFi.mode(WIFI_AP_STA);
-  WiFi.softAP(AP_NOME, AP_SENHA);
+  apSenha = senhaAleatoria();  // depois de ligar o radio: o esp_random fica realmente aleatorio
+  WiFi.softAP(AP_NOME, apSenha.c_str());
   delay(200);
   IPAddress ip = WiFi.softAPIP();
   dns.start(53, "*", ip);
@@ -1229,7 +1239,7 @@ void iniciaSetup() {
   server.on("/salvar", HTTP_POST, setupSalvar);
   server.onNotFound([ip]() { redireciona("http://" + ip.toString() + "/"); });
   server.begin();
-  Serial.printf("[SETUP] Wi-Fi %s / senha %s / http://%s\n", AP_NOME, AP_SENHA, ip.toString().c_str());
+  Serial.printf("[SETUP] Wi-Fi %s / senha %s / http://%s\n", AP_NOME, apSenha.c_str(), ip.toString().c_str());
 }
 
 void desenhaSetup() {
@@ -1238,7 +1248,7 @@ void desenhaSetup() {
   tela.setFont(F_TITULO);
   tela.drawStr(3, 19, "1. Conecte no Wi-Fi:");
   tela.drawStr(9, 28, AP_NOME);
-  tela.drawStr(3, 37, "   senha: " AP_SENHA);
+  tela.drawStr(9, 37, ("senha: " + apSenha).c_str());
   tela.drawStr(3, 47, "2. Abra no navegador:");
   tela.drawStr(9, 56, ("http://" + WiFi.softAPIP().toString()).c_str());
   if ((millis() / 500) % 2) tela.drawBox(118, 56, 4, 2);
